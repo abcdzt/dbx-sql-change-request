@@ -1,0 +1,48 @@
+{
+  "$schema": "https://raw.githubusercontent.com/t8y2/dbx/main/plugins/manifest.schema.json",
+  "manifest_version": 1,
+  "id": "zhanght.database-change",
+  "name": "数据库变更 Database Change",
+  "version": "1.6.2",
+  "publisher": "zhanght",
+  "description": "数据库变更管理：变更申请 → 审批 → 在指定环境执行。环境与数据库可配置，用户按角色（申请人/审批人/执行人/管理员）分权，全部申请、审批、执行记录写入独立的审核库，可回溯。",
+  "icon": "assets/plugin.svg",
+  "engines": {
+    "host_api": "1"
+  },
+  "permissions": [],
+  "entrypoints": {
+    "backend": {
+      "transport": "stdio-jsonl",
+      "protocol_versions": [
+        1
+      ],
+      "executable": "bin/windows-x64/SqlChangeRequest.exe"
+    },
+    "ui": {
+      "root": "ui",
+      "entry": "ui/index.html"
+    }
+  },
+  "contributions": [
+    {
+      "type": "workbench",
+      "id": "zhanght.database-change.workbench",
+      "label": "数据库变更",
+      "description": "数据库变更的申请、审批与执行，按环境/库/角色分权，全程留痕。",
+      "icon": "assets/plugin.svg"
+    }
+  ],
+  "localizations": {
+    "zh-CN": {
+      "name": "数据库变更",
+      "description": "数据库变更管理：变更申请 → 审批 → 在指定环境执行；按环境、库、角色分权，申请/审批/执行全过程记录在独立审核库中。",
+      "contributions": {
+        "zhanght.database-change.workbench": {
+          "label": "数据库变更",
+          "description": "数据库变更的申请、审批与执行，全程留痕。"
+        }
+      }
+    }
+  }
+}

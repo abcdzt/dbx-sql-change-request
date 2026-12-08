@@ -1,0 +1,12 @@
+{
+  "pluginId": "zhanght.database-change",
+  "version": "1.6.2",
+  "candidates": [
+    {
+      "target": "windows-x64",
+      "url": "https://github.com/abcdzt/dbx-sql-change-request/releases/download/v1.6.2/zhanght.database-change-1.6.2-windows-x64.dbxp",
+      "sha256": "a3eaf394405faf9513de296e4f285d1353cb48567a76fc85ae2f8804e688e5fc",
+      "size": 37925286
+    }
+  ]
+}

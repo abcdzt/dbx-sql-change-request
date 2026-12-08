@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>数据库变更</title>
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <div class="title">
+      <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <ellipse cx="12" cy="5.7" rx="7.3" ry="2.9"/>
+        <path d="M4.7 5.7v12.6c0 1.6 3.3 2.9 7.3 2.9s7.3-1.3 7.3-2.9V5.7"/>
+        <path d="M4.7 12c0 1.6 3.3 2.9 7.3 2.9s7.3-1.3 7.3-2.9"/>
+      </svg>
+      <strong>数据库变更</strong>
+      <span class="muted" id="subtitle">(申请 → 审批 → 执行)</span>
+    </div>
+    <div class="bar-actions">
+      <span id="status" class="status">等待 DBX 宿主…</span>
+      <span id="userChip" class="chip hidden"></span>
+      <span id="uiVer" class="chip" title="界面版本（不是最新就说明 DBX 还挂着旧界面，完全重启即可）"></span>
+      <button id="btnManual" class="btn ghost small" title="使用说明（快速开始 · 三个角色）">使用说明</button>
+      <button id="btnPwd" class="btn ghost small hidden">改密码</button>
+      <button id="btnReload" class="btn ghost small hidden">刷新</button>
+      <button id="btnLogout" class="btn ghost small hidden">退出</button>
+    </div>
+  </header>
+
+  <div id="bootError" class="errbox mono small hidden" style="margin-top:8px"></div>
+
+  <section id="gate" class="gate">
+    <div id="gateFlow"></div>
+    <div id="gateFlows"></div>
+    <div class="cardbox">
+      <h3>① 审核库连接<span class="muted small">　申请 / 审批 / 执行记录的存放处</span></h3>
+      <div id="gateNotice" class="gatenotice hidden"></div>
+      <div class="sect first-sect">
+        <h4>普通用户连接</h4>
+        <div class="row-actions">
+          <button id="btnImportBundle" class="btn primary">导入审核库连接串</button>
+          <span class="muted small">粘贴管理员下发的整段连接串（以 SCR1: 开头）即可，导入后本机完成审核库配置。</span>
+        </div>
+      </div>
+      <div class="adminbar" id="adminNote">
+        <span class="adminnote">以下为管理员配置</span>
+      </div>
+      <div id="adminWrap">
+      <div id="adminCfg">
+      <div class="grid2">
+        <label class="field"><span>数据库地址</span><input id="dbHost" type="text" spellcheck="false" /></label>
+        <label class="field"><span>端口（默认 3306）</span><input id="dbPort" type="text" spellcheck="false" /></label>
+        <label class="field"><span>账号</span><input id="dbUser" type="text" spellcheck="false" /></label>
+        <label class="field"><span>密码（留空 = 沿用已保存的密码）</span><input id="dbPwd" type="password" spellcheck="false" /></label>
+        <label class="field"><span>审核库名</span><input id="dbName" type="text" spellcheck="false" /></label>
+        <label class="field"><span>模式</span>
+          <select id="provider">
+            <option value="mysql">MySQL 共享审核库（多人协作，推荐）</option>
+            <option value="sqlite">SQLite 本机文件（单机试用，无需数据库）</option>
+          </select>
+        </label>
+      </div>
+      <label class="field hidden" id="sqliteField"><span>SQLite 文件路径（留空用默认）</span><input id="sqlitePath" type="text" spellcheck="false" /></label>
+      <div class="row-actions">
+        <button id="btnTest" class="btn">测试连接</button>
+        <button id="btnSave" class="btn primary">保存连接并建表</button>
+        <span class="muted small">密码只在本机加密保存（Windows DPAPI），不写入库、不写日志。</span>
+      </div>
+      </div>
+      </div>
+      <div id="storeInfo" class="muted small">读取中…</div>
+    </div>
+
+    <div class="cardbox" id="initBox">
+      <h3>② 首次建立审核库<span class="muted small">　初始管理员固定为 admin / admin123</span></h3>
+      <div class="grid2">
+        <label class="field"><span>初始管理员账号</span><input id="initUser" type="text" value="admin" spellcheck="false" /></label>
+        <label class="field"><span>初始管理员密码</span><input id="initPwd" type="password" value="admin123" spellcheck="false" /></label>
+      </div>
+      <div class="row-actions">
+        <button id="btnInit" class="btn primary">建立审核库与初始管理员</button>
+        <span class="muted small">必须原样输入 admin / admin123 才会执行；登录后请立即改密码。</span>
+      </div>
+    </div>
+
+    <div class="cardbox">
+      <h3>③ 登录</h3>
+      <div class="grid2">
+        <label class="field"><span>用户名</span><input id="loginUser" type="text" spellcheck="false" /></label>
+        <label class="field"><span>密码</span><input id="loginPwd" type="password" spellcheck="false" /></label>
+      </div>
+      <div class="row-actions">
+        <button id="btnLogin" class="btn primary">登录</button>
+      </div>
+      <div id="gateOverview"></div>
+    </div>
+  </section>
+
+  <main id="main" class="hidden">
+    <nav id="tabs" class="tabs"></nav>
+    <section id="view" class="view"></section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
